@@ -30,7 +30,7 @@ class Solution:
 
         for current_index,value in enumerate(nums):
             
-            if current_index in index_map and current_index - index_map[value] <= k:
+            if value in index_map and current_index - index_map[value] <= k:
                 return True 
 
             index_map[value] = current_index
