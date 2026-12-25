@@ -1,33 +1,23 @@
-#start = nums[0]
-#end = nums[1]
-# while fast < len(nums)
-# if fast < slow
-#   slow += fast
-#   slow += 1
-# fast += 1
 
-#75. Sort Colors
 class Solution:
     def sortColors(self, nums: list[int]) -> None:
         """
         Do not return anything, modify nums in-place instead.
         """
-        slow = 0
-        fast = 1
-
-        while fast < len(nums):
-            if nums[fast] < nums[slow]:
-                current_slow = nums[slow]
-                nums[slow] = nums[fast]
-                nums[fast] = current_slow
-                slow += 1
-            fast += 1
-
+        
+        for i in range(len(nums)):
+            swapped = False
+            for j in range(i+1,len(nums)):
+                if nums[i] > nums[j]:
+                    nums[i],nums[j] = nums[j],nums[i]
+                    swapped = True
         print(nums)
 
 
-if __name__ == "__main__":
-    nums = [2,0,2,1,1,0]
-    sl = Solution()
+             
 
-    print(sl.sortColors(nums))
+if __name__ == "__main__":
+    sl = Solution()
+    #nums = [2, 0, 2, 1, 1, 0]
+    nums = [2,0,1]
+    sl.sortColors(nums)
